@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-02-15)
 
 - First version: a Flink SQL dialect for sqlglot, registered as a dialect
   plugin under the name `flink`, built on sqlglot's Spark dialect.
