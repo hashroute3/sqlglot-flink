@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the pinned action commits current. Python dependencies are left out:
+  # the only runtime dependency is sqlglot>=30, which CI tests at its latest
+  # release every week.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
