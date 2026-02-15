@@ -1,0 +1,36 @@
+# A Flink session cluster with a SQL Gateway, for the live tests.
+#
+#   FLINK_VERSION=1.20.5 docker compose -f tests/docker-compose.yml up -d
+#   FLINK_GATEWAY_URL=http://127.0.0.1:8083 pytest tests/test_live.py
+#   docker compose -f tests/docker-compose.yml down
+#
+# The gateway's REST endpoint listens on 8083 and submits jobs to the
+# JobManager. Only localhost can reach the published ports.
+x-flink: &flink
+  image: flink:${FLINK_VERSION:-2.3.0}
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jobmanager
+      rest.address: jobmanager
+      rest.port: 8081
+      taskmanager.numberOfTaskSlots: 4
+      parallelism.default: 1
+      sql-gateway.endpoint.rest.address: 0.0.0.0
+      sql-gateway.endpoint.rest.port: 8083
+
+services:
+  jobmanager:
+    <<: *flink
+    command: jobmanager
+    ports:
+      - "127.0.0.1:8081:8081"
+  taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on: [jobmanager]
+  sql-gateway:
+    <<: *flink
+    command: bin/sql-gateway.sh start-foreground
+    depends_on: [jobmanager]
+    ports:
+      - "127.0.0.1:8083:8083"
