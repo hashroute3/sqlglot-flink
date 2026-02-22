@@ -1,5 +1,9 @@
 # sqlglot-flink
 
+[![CI](https://github.com/hashroute3/sqlglot-flink/actions/workflows/ci.yml/badge.svg)](https://github.com/hashroute3/sqlglot-flink/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/sqlglot-flink)](https://pypi.org/project/sqlglot-flink/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hashroute3/sqlglot-flink/badge)](https://scorecard.dev/viewer/?uri=github.com/hashroute3/sqlglot-flink)
+
 sqlglot-flink, a Flink SQL dialect for [sqlglot](https://github.com/tobymao/sqlglot),
 packaged as a
 [sqlglot dialect plugin](https://github.com/tobymao/sqlglot#creating-a-dialect-plugin).

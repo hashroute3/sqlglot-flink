@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.2.0 (2026-02-22)
+
+- Added CI, PyPI and OpenSSF Scorecard project badges.
+- Hardened CodeQL, Scorecard and release workflow permissions.
+
 ## 0.1.0 (2026-02-15)
 
 - First version: a Flink SQL dialect for sqlglot, registered as a dialect
